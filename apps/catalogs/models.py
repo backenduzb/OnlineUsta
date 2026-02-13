@@ -1,12 +1,14 @@
 from django.db import models
 
+
 class Profession(models.Model):
-    name = models.CharField(max_length=512)
-    price = models.DecimalField(max_digits=12, decimal_places=2)
-    
+    name = models.CharField(max_length=128, unique=True)
+    is_active = models.BooleanField(default=True)
+    icon = models.URLField(blank=True)
+
     def __str__(self):
         return str(self.name)
-        
+
     class Meta:
-        verbose_name = "Usta"
-        verbose_name_plural = "Ustalar"
+        verbose_name = "Profession"
+        verbose_name_plural = "Professions"
